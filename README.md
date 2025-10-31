@@ -2,7 +2,13 @@
 
 Stack cosmique pour des sites stellaires - Template universel avec Astro, Vue, React, Tailwind CSS et Sanity CMS.
 
-![CosmicStack Preview](https://via.placeholder.com/800x400/8b5cf6/ffffff?text=CosmicStack)
+<div align="center">
+  
+```
+🚀 Astro 5.x  •  ⚡ Vue 3  •  ⚛️ React 18  •  🎨 Tailwind CSS  •  📝 Sanity CMS
+```
+
+</div>
 
 ## ✨ Fonctionnalités
 
