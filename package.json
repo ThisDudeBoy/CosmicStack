@@ -1,0 +1,70 @@
+{
+  "name": "cosmicstack",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "🌟 Stack cosmique pour des sites stellaires - Solution tout-en-un avec Astro, Vue, React, Tailwind CSS et Sanity CMS",
+  "author": {
+    "name": "ThisDudeBoy",
+    "email": "mininowze@gmail.com",
+    "url": "https://github.com/ThisDudeBoy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThisDudeBoy/CosmicStack.git"
+  },
+  "homepage": "https://github.com/ThisDudeBoy/CosmicStack#readme",
+  "bugs": {
+    "url": "https://github.com/ThisDudeBoy/CosmicStack/issues"
+  },
+  "keywords": [
+    "cosmicstack",
+    "astro",
+    "vue",
+    "react",
+    "tailwindcss",
+    "sanity",
+    "typescript",
+    "static-site",
+    "template",
+    "blog",
+    "cms",
+    "performance",
+    "cosmic",
+    "starter-kit"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "sanity:dev": "sanity dev",
+    "sanity:build": "sanity build",
+    "sanity:deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.5",
+    "@astrojs/mdx": "^4.3.9",
+    "@astrojs/react": "^4.4.1",
+    "@astrojs/rss": "^4.0.13",
+    "@astrojs/sitemap": "^3.6.0",
+    "@astrojs/vercel": "^9.0.0",
+    "@astrojs/vue": "^5.1.2",
+    "@sanity/client": "^7.12.0",
+    "@sanity/image-url": "^1.2.0",
+    "@sanity/vision": "^4.12.0",
+    "@tailwindcss/vite": "^4.1.16",
+    "@types/node": "^24.9.2",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "astro": "^5.15.3",
+    "lucide-react": "^0.552.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sanity": "^4.12.0",
+    "sharp": "^0.34.3",
+    "tailwindcss": "^4.1.16",
+    "typescript": "^5.9.3",
+    "vue": "^3.5.22"
+  }
+}

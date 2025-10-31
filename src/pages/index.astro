@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import InteractiveCard from '../components/vue/InteractiveCard.vue';
+import BlogCard from '../components/react/BlogCard.tsx';
+import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+// Récupérer les articles de blog
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const featuredPosts = posts.slice(0, 3);
+---
+
+<Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<!-- Hero Section -->
+	<section class="bg-gradient-to-br from-blue-900 via-purple-900 to-pink-800 text-white">
+		<div class="container mx-auto px-4 py-20 lg:py-32">
+			<div class="max-w-4xl mx-auto text-center">
+				<h1 class="text-4xl lg:text-6xl font-bold mb-6">
+					🌟 CosmicStack
+					<span class="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+						Stack Cosmique
+					</span>
+				</h1>
+				<p class="text-xl lg:text-2xl mb-8 text-gray-300 leading-relaxed">
+					Stack cosmique pour des sites stellaires ! Solution tout-en-un avec Astro, Vue, React, 
+					Tailwind CSS et Sanity CMS. Créez des expériences web exceptionnelles.
+				</p>
+				<div class="flex flex-col sm:flex-row gap-4 justify-center">
+					<a href="/blog" class="bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-200">
+						Voir le Blog
+					</a>
+					<a href="https://github.com/ThisDudeBoy/CosmicStack" class="border border-white hover:bg-white hover:text-gray-900 px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-200">
+						🌟 GitHub
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Features Section -->
+	<section class="py-20 bg-white">
+		<div class="container mx-auto px-4">
+			<div class="text-center mb-16">
+				<h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+					🚀 Stack Cosmique Complète
+				</h2>
+				<p class="text-xl text-gray-600 max-w-2xl mx-auto">
+					Une constellation de technologies modernes pour créer des sites stellaires
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+				<div class="bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-xl">
+					<div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center mb-4">
+						<svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<h3 class="text-xl font-semibold text-gray-900 mb-3">Astro Framework</h3>
+					<p class="text-gray-700">Sites statiques ultra-rapides avec îles d'interactivité et rendu côté serveur.</p>
+				</div>
+
+				<div class="bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-xl">
+					<div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mb-4">
+						<svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+							<path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+						</svg>
+					</div>
+					<h3 class="text-xl font-semibold text-gray-900 mb-3">Vue + React</h3>
+					<p class="text-gray-700">Composants interactifs avec vos frameworks préférés, chargés à la demande.</p>
+				</div>
+
+				<div class="bg-gradient-to-br from-purple-50 to-violet-100 p-8 rounded-xl">
+					<div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center mb-4">
+						<svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+							<path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+						</svg>
+					</div>
+					<h3 class="text-xl font-semibold text-gray-900 mb-3">Sanity CMS</h3>
+					<p class="text-gray-700">CMS headless flexible pour gérer votre contenu avec une interface moderne.</p>
+				</div>
+			</div>
+
+			<!-- Demo Component Vue -->
+			<div class="mb-16">
+				<div class="text-center mb-8">
+					<h3 class="text-2xl font-bold text-gray-900 mb-4">Composant Vue Interactif</h3>
+					<p class="text-gray-600">Exemple de composant Vue intégré dans Astro</p>
+				</div>
+				<div class="max-w-2xl mx-auto">
+					<InteractiveCard client:load />
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Blog Section -->
+	<section class="py-20 bg-gray-50">
+		<div class="container mx-auto px-4">
+			<div class="text-center mb-16">
+				<h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+					Articles Récents
+				</h2>
+				<p class="text-xl text-gray-600 max-w-2xl mx-auto">
+					Découvrez nos derniers articles de blog avec des composants React interactifs
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+				{featuredPosts.map((post) => (
+					<BlogCard
+						client:load
+						title={post.data.title}
+						excerpt={post.data.description}
+						author="Admin"
+						publishedAt={post.data.pubDate.toISOString()}
+						slug={post.id}
+						imageUrl={post.data.heroImage?.src}
+					/>
+				))}
+			</div>
+
+			<div class="text-center mt-12">
+				<a href="/blog" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-200">
+					Voir tous les articles
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA Section -->
+	<section class="py-20 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+		<div class="container mx-auto px-4 text-center">
+			<h2 class="text-3xl lg:text-4xl font-bold mb-6">
+				🚀 Prêt à Explorer l'Univers ?
+			</h2>
+			<p class="text-xl mb-8 text-blue-100 max-w-2xl mx-auto">
+				Embarquez dans CosmicStack et créez des sites stellaires en quelques minutes
+			</p>
+			<div class="flex flex-col sm:flex-row gap-4 justify-center">
+				<a href="https://github.com/ThisDudeBoy/CosmicStack" class="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-200">
+					🌟 Cloner CosmicStack
+				</a>
+				<a href="https://discord.gg/q6T3bX2ZFG" class="border border-white hover:bg-white hover:text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-200">
+					💬 Discord Support
+				</a>
+			</div>
+		</div>
+	</section>
+</Layout>
